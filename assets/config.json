@@ -1,0 +1,144 @@
+{
+  "skill_name": "financial-report-analyzer",
+  "version": "2.0.0",
+  "description_zh": "智能财报解读助手。上传企业财报PDF/文本/链接，自动提取关键财务指标、执行杜邦分析、行业对标，生成结构化财务分析报告。",
+  "author": "WorkBuddy AI",
+  "created_date": "2026-05-27",
+  "last_updated": "2026-05-27",
+  "category": "finance",
+  "tags": [
+    "财务分析",
+    "财报解读"，
+    "杜邦分析"，
+    "行业对标"，
+    "金融风险"
+  ],
+  "inputs": {
+    "supported_formats": [
+      "pdf",
+      "txt",
+      "md",
+      "html",
+      "url"
+    ],
+    "required_fields": [
+      "file_path"
+    ],
+    "optional_fields": [
+      "industry",
+      "benchmark_source",
+      "analysis_depth"
+    ]
+  },
+  "outputs": {
+    "format": "markdown",
+    "file_extension": ".md",
+    "output_directory": "./output",
+    "include_charts": false,
+    "include_tables": true
+  },
+  "analysis_parameters": {
+    "dupont_analysis": {
+      "enabled": true,
+      "net_margin_weight": 0.33,
+      "asset_turnover_weight": 0.33,
+      "equity_multiplier_weight": 0.34
+    },
+    "industry_benchmark": {
+      "enabled": true,
+      "default_source": "references/行业财务指标基准.md",
+      "fallback_strategy": "use_historical_mean"
+    },
+    "risk_warning": {
+      "enabled": true,
+      "thresholds": {
+        "accounts_receivable_ratio": 0.30,
+        "inventory_ratio": 0.30,
+        "cfo_net_profit_ratio": 0.50,
+        "gross_margin_deviation": 0.10
+      }
+    },
+    "non_recurring_items": {
+      "exclude_from_analysis": true,
+      "disclosure_required": true
+    }
+  },
+  "report_structure": {
+    "sections": [
+      "core_conclusions",
+      "key_financial_metrics",
+      "dupont_analysis",
+      "industry_benchmark",
+      "risk_warnings",
+      "improvement_suggestions"
+    ],
+    "max_conclusions": 5,
+    "include_confidence_interval": false
+  },
+  "validation": {
+    "enabled": true,
+    "script_path": "scripts/validate.sh",
+    "checks": [
+      "section_completeness",
+      "table_exists",
+      "unit_annotation",
+      "risk_emoji",
+      "no_investment_advice"
+    ]
+  },
+  "scripts": {
+    "financial_analysis": {
+      "path": "scripts/financial-analysis.py",
+      "python_version": ">=3.8",
+      "dependencies": [],
+      "estimated_runtime_seconds": 30
+    },
+    "validate": {
+      "path": "scripts/validate.sh",
+      "bash_version": ">=4.0",
+      "dependencies": [],
+      "estimated_runtime_seconds": 5
+    }
+  },
+  "references": {
+    "metrics_interpretation": "references/财务指标解读.md",
+    "industry_benchmark": "references/行业财务指标基准.md",
+    "report_template": "references/templates/report-template.md",
+    "sample_input": "references/examples/sample-input.md",
+    "expected_output": "references/examples/expected-output.md"
+  },
+  "supported_accounting_standards": [
+    "CAS",
+    "IFRS",
+    "US_GAAP"
+  ],
+  "supported_markets": [
+    "A-shares",
+    "HK-shares",
+    "US-shares",
+    "SG-shares",
+    "EU-shares"
+  ],
+  "performance": {
+    "max_file_size_mb": 50,
+    "max_processing_time_seconds": 300,
+    "caching_enabled": true,
+    "cache_expiry_hours": 24
+  },
+  "logging": {
+    "level": "INFO",
+    "output_file": "logs/financial-report-analyzer.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5
+  },
+  "error_handling": {
+    "continue_on_warning": true,
+    "stop_on_error": false,
+    "notify_user_on_error": true
+  },
+  "compliance": {
+    "no_investment_advice": true,
+    "data_source_disclosure": true,
+    "objective_analysis_only": true
+  }
+}
